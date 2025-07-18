@@ -57,8 +57,13 @@ fun SpecialistScreen(
                 is SpecialistViewModel.UiState.Error ->
                     Text("Error: ${(uiState as SpecialistViewModel.UiState.Error).throwable.localizedMessage}")
 
-                is SpecialistViewModel.UiState.Success ->
-                    SpecialistContent((uiState as SpecialistViewModel.UiState.Success).data)
+                is SpecialistViewModel.UiState.Success -> {
+                    val data = (uiState as SpecialistViewModel.UiState.Success).data
+                    SpecialistContent(
+                        ui = data,
+                        onSeeReviews = { rootNav.navigate("specialist/${data.id}/review") }
+                    )
+                }
 
                 else -> {}
             }
@@ -67,7 +72,10 @@ fun SpecialistScreen(
 }
 
 @Composable
-private fun SpecialistContent(ui: SpecialistUiModel) {
+private fun SpecialistContent(
+        ui: SpecialistUiModel,
+        onSeeReviews: () -> Unit
+    ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -96,5 +104,14 @@ private fun SpecialistContent(ui: SpecialistUiModel) {
             services = ui.services,
             modifier = Modifier.fillMaxWidth()
         )
+
+        Button(
+            onClick = onSeeReviews,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+        ) {
+            Text("See reviews")
+        }
     }
 }

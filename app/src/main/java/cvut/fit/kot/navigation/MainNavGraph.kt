@@ -21,6 +21,7 @@ import cvut.fit.kot.ui.screen.EditProfileScreen
 import cvut.fit.kot.ui.screen.ForgotPasswordScreen
 import cvut.fit.kot.ui.screen.OrderDetailsScreen
 import cvut.fit.kot.ui.screen.ResetPasswordScreen
+import cvut.fit.kot.ui.screen.ReviewListScreen
 import cvut.fit.kot.ui.screen.SignInScreen
 import cvut.fit.kot.ui.screen.SignUpScreen
 import cvut.fit.kot.ui.screen.SpecialistScreen
@@ -106,6 +107,13 @@ fun MainNavGraph(
             route     = "specialist/{id}",
             arguments = listOf(navArgument("id") { type = NavType.LongType })
         ) { SpecialistScreen(rootNav) }
+
+        composable(
+            route = "specialist/{id}/review",
+            arguments = listOf(navArgument("id") { type = NavType.LongType })
+        ) {
+            ReviewListScreen(rootNav)
+        }
 
         composable(
             route     = "order/{orderId}",
