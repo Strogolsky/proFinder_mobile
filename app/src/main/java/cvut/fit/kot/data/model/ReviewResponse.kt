@@ -1,6 +1,6 @@
 package cvut.fit.kot.data.model
 
-data class ReviewDto(
+data class ReviewResponse(
     val id: Long,
 
     val orderId: Long,

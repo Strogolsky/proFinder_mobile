@@ -29,7 +29,7 @@ fun ReviewListScreen(
                 title = { Text("Reviews") },
                 navigationIcon = { BackButton(navController = rootNav) },
                 actions = {
-                    IconButton(onClick = { /* TODO: navigate to add-review */ }) {
+                    IconButton(onClick = { rootNav.navigate("review/new/${vm.specialistId}") }) {
                         Icon(Icons.Default.Add, contentDescription = "Add review")
                     }
                 }

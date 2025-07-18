@@ -1,13 +1,10 @@
 package cvut.fit.kot.ui.viewModel
 
-import android.graphics.BitmapFactory
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cvut.fit.kot.data.model.ReviewDto
-import cvut.fit.kot.domain.useCase.GetAvatarUseCase
+import cvut.fit.kot.data.model.ReviewResponse
 import cvut.fit.kot.domain.useCase.specialist.GetReviewListUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,9 +40,11 @@ class ReviewListViewModel @Inject constructor(
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state
 
-    private val specialistId = checkNotNull(savedStateHandle["id"]) as Long
+    val specialistId = checkNotNull(savedStateHandle["id"]) as Long
 
-    init { load() }
+    init {
+        load()
+    }
 
     private fun load() = viewModelScope.launch {
         _state.value = UiState.Loading
@@ -59,9 +58,9 @@ class ReviewListViewModel @Inject constructor(
         }
     }
 
-    private fun ReviewDto.toUi() = ReviewUiModel(
-        id      = id,
-        rating  = rating,
+    private fun ReviewResponse.toUi() = ReviewUiModel(
+        id = id,
+        rating = rating,
         comment = comment
     )
 }

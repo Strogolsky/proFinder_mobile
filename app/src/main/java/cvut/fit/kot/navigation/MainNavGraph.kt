@@ -16,6 +16,7 @@ import cvut.fit.kot.ui.screen.ChangeEmailScreen
 import cvut.fit.kot.ui.screen.ChangePasswordScreen
 import cvut.fit.kot.ui.screen.ClientMainScreen
 import cvut.fit.kot.ui.screen.CreateOrderScreen
+import cvut.fit.kot.ui.screen.CreateReviewScreen
 import cvut.fit.kot.ui.screen.EditOrderScreen
 import cvut.fit.kot.ui.screen.EditProfileScreen
 import cvut.fit.kot.ui.screen.ForgotPasswordScreen
@@ -102,6 +103,15 @@ fun MainNavGraph(
         composable("forgot_password") { ForgotPasswordScreen(rootNav) }
         composable("change_email")    { ChangeEmailScreen(rootNav) }
         composable("create_order")    { CreateOrderScreen(rootNav)}
+
+        composable(
+            route = "review/new/{id}",
+            arguments = listOf(
+                navArgument("id") { type = NavType.LongType }
+            )
+        ) {
+            CreateReviewScreen(rootNav)
+        }
 
         composable(
             route     = "specialist/{id}",
