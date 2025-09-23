@@ -10,7 +10,7 @@ import cvut.fit.kot.data.model.CreateChatRequest
 import cvut.fit.kot.data.model.SpecialistResponse
 import cvut.fit.kot.domain.useCase.chat.CreateChatUseCase
 import cvut.fit.kot.domain.useCase.GetAvatarUseCase
-import cvut.fit.kot.domain.useCase.GetSpecialistByIdUseCase
+import cvut.fit.kot.domain.useCase.specialist.GetSpecialistByIdUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -77,6 +77,7 @@ class SpecialistViewModel @Inject constructor(
 }
 
 data class SpecialistUiModel(
+    val id: Long,
     val avatar: ImageBitmap?,
     val name: String,
     val city: String,
@@ -88,6 +89,7 @@ data class SpecialistUiModel(
 )
 
 private fun SpecialistResponse.toUi(img: ImageBitmap?) = SpecialistUiModel(
+    id           = id,
     avatar       = img,
     name         = "$firstName $lastName",
     city         = location.name,

@@ -1,4 +1,4 @@
-package cvut.fit.kot.domain.useCase
+package cvut.fit.kot.domain.useCase.specialist
 
 import cvut.fit.kot.data.model.SpecialistResponse
 import cvut.fit.kot.data.repository.SpecialistRepository
