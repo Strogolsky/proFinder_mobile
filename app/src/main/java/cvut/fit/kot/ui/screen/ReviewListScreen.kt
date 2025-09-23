@@ -14,6 +14,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import cvut.fit.kot.ui.components.BackButton
 import cvut.fit.kot.ui.viewModel.ReviewListViewModel
+import cvut.fit.kot.ui.viewModel.ReviewUiModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,15 +67,22 @@ fun ReviewListScreen(
 }
 
 @Composable
-private fun ReviewCard(review: ReviewListViewModel.ReviewUiModel) {
+private fun ReviewCard(review: ReviewUiModel) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Column(Modifier.padding(16.dp)) {
-            Text("Rating: ${review.rating}", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(review.comment, style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(review.authorName, style = MaterialTheme.typography.titleMedium)
+                    Text("Rating: ${review.rating}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(review.comment, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
+
+

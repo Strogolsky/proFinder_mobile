@@ -18,6 +18,15 @@ class ClientRepository @Inject constructor(
         }
     }
 
+    suspend fun getById(id: Long): Result<ClientResponse> = runCatching {
+        val response = api.getById(id)
+        if (response.isSuccessful) {
+            response.body() ?: throw IllegalStateException("Empty response body")
+        } else {
+            throw HttpException(response)
+        }
+    }
+
     suspend fun updateProfile(request: ClientRequest): Result<ClientResponse> = runCatching {
         val response = api.updateProfile(request)
         if (response.isSuccessful) {
@@ -26,4 +35,6 @@ class ClientRepository @Inject constructor(
             throw HttpException(response)
         }
     }
+
+
 }
