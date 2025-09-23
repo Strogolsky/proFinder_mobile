@@ -15,6 +15,7 @@ import androidx.navigation.NavHostController
 import cvut.fit.kot.ui.components.BackButton
 import cvut.fit.kot.ui.viewModel.ReviewListViewModel
 import cvut.fit.kot.ui.viewModel.ReviewUiModel
+import cvut.fit.kot.util.OnResume
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,6 +24,7 @@ fun ReviewListScreen(
     vm: ReviewListViewModel = hiltViewModel()
 ) {
     val uiState by vm.state.collectAsState()
+    OnResume { vm.load() }
 
     Scaffold(
         topBar = {

@@ -43,7 +43,7 @@ class ReviewListViewModel @Inject constructor(
 
     init { load() }
 
-    private fun load() = viewModelScope.launch {
+    public fun load() = viewModelScope.launch {
         _state.value = UiState.Loading
         try {
             val reviews = getReviews(specialistId).getOrThrow()
