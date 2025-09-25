@@ -18,5 +18,5 @@ interface SpecialistApi {
 
     @PUT("specialist/{specialistId}/review")
     suspend fun createReview(@Path("specialistId") specialistId: Long,
-                             @Body request: ReviewRequest): Response<List<ReviewResponse>>
+                             @Body request: ReviewRequest): Response<ReviewResponse>
 }

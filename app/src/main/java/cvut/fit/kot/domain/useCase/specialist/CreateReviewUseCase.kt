@@ -9,7 +9,7 @@ class CreateReviewUseCase @Inject constructor(
     private val repository: SpecialistRepository
 ) {
 
-    suspend operator fun invoke(id: Long, request: ReviewRequest): Result<List<ReviewResponse>> {
+    suspend operator fun invoke(id: Long, request: ReviewRequest): Result<ReviewResponse> {
         return repository.createReview(id, request)
     }
 }

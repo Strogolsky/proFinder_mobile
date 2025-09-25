@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ChatsViewModel @Inject constructor(
+class ChatListViewModel @Inject constructor(
     private val getChatsProfileUseCase: GetChatsProfileUseCase
 ) : ViewModel() {
 
@@ -23,9 +23,9 @@ class ChatsViewModel @Inject constructor(
     var uiState by mutableStateOf<UiState>(UiState.Loading)
         private set
 
-    init { loadChats() }
+    init { load() }
 
-    fun loadChats() = viewModelScope.launch {
+    fun load() = viewModelScope.launch {
         uiState = UiState.Loading
         val result = getChatsProfileUseCase.invoke()
         uiState = result.fold(

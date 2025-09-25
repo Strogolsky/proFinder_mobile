@@ -1,7 +1,5 @@
 package cvut.fit.kot.ui.screen
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -16,17 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import cvut.fit.kot.data.model.LocationDto
-import cvut.fit.kot.data.model.OrderRequest
-import cvut.fit.kot.data.model.ServiceOfferingDto
 import cvut.fit.kot.ui.components.BackButton
 import cvut.fit.kot.ui.components.CenterError
 import cvut.fit.kot.ui.components.CenterProgress
-import cvut.fit.kot.ui.components.LocationPicker
-import cvut.fit.kot.ui.components.NumberInputField
 import cvut.fit.kot.ui.components.OrderForm
-import cvut.fit.kot.ui.components.ServiceOfferingPickerSheet
-import cvut.fit.kot.ui.components.TextInputField
 import cvut.fit.kot.ui.viewModel.CreateOrderViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
