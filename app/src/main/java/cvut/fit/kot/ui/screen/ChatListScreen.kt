@@ -11,35 +11,37 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import cvut.fit.kot.ui.viewModel.ChatsViewModel
+import cvut.fit.kot.ui.viewModel.ChatListViewModel
+import cvut.fit.kot.util.OnResume
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatsScreen(
     rootNav: NavHostController,
-    vm: ChatsViewModel = hiltViewModel()
+    vm: ChatListViewModel = hiltViewModel()
 ) {
     val state = vm.uiState
+    OnResume { vm.load() }
 
     Scaffold(
         topBar = { CenterAlignedTopAppBar(title = { Text("Chats") }) }
     ) { padding ->
         when (state) {
-            ChatsViewModel.UiState.Loading -> Box(
+            ChatListViewModel.UiState.Loading -> Box(
                 Modifier
                     .fillMaxSize()
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) { CircularProgressIndicator() }
 
-            is ChatsViewModel.UiState.Error -> Box(
+            is ChatListViewModel.UiState.Error -> Box(
                 Modifier
                     .fillMaxSize()
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) { Text(text = state.message ?: "") }
 
-            is ChatsViewModel.UiState.Success -> {
+            is ChatListViewModel.UiState.Success -> {
                 val chats = state.chats
                 LazyColumn(
                     contentPadding = PaddingValues(
