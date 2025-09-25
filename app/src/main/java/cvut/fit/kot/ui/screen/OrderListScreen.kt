@@ -20,14 +20,16 @@ import androidx.navigation.NavHostController
 import cvut.fit.kot.data.model.OrderStatus
 import cvut.fit.kot.ui.components.OrderStatusChip
 import cvut.fit.kot.ui.viewModel.OrdersViewModel
+import cvut.fit.kot.util.OnResume
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderListScreen(
     rootNav: NavHostController,
-    viewModel: OrdersViewModel = hiltViewModel()
+    vm: OrdersViewModel = hiltViewModel()
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by vm.state.collectAsState()
+    OnResume { vm.load() }
 
     Scaffold(
         topBar = {

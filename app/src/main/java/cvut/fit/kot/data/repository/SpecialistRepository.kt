@@ -29,7 +29,7 @@ class SpecialistRepository @Inject constructor(
     }
 
     suspend fun createReview(specialistId: Long,
-                             request: ReviewRequest): Result<List<ReviewResponse>> = runCatching {
+                             request: ReviewRequest): Result<ReviewResponse> = runCatching {
         val response = api.createReview(specialistId, request)
         if (response.isSuccessful) {
             response.body() ?: throw IllegalStateException("Empty response body")

@@ -40,9 +40,9 @@ class OrdersViewModel @Inject constructor(
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
-    init { loadOrders() }
+    init { load() }
 
-    fun loadOrders() = viewModelScope.launch {
+    fun load() = viewModelScope.launch {
         _state.value = State.Loading
         getOrdersByClient().fold(
             onSuccess = { list -> _state.value = State.Success(list.map { it.toUi() }) },

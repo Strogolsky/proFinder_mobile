@@ -23,6 +23,7 @@ import cvut.fit.kot.ui.components.LocationInfo
 import cvut.fit.kot.ui.viewModel.ClientProfileViewModel
 import cvut.fit.kot.ui.viewModel.ClientProfileViewModel.UiState
 import cvut.fit.kot.ui.viewModel.ClientUiModel
+import cvut.fit.kot.util.OnResume
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,19 +33,11 @@ fun ProfileScreen(
 ) {
     val uiState by vm.state.collectAsState()
     val expanded = remember { mutableStateOf(false) }
-    val savedStateHandle = rootNav.currentBackStackEntry?.savedStateHandle
     val showLogoutDialog = remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
-        savedStateHandle
-            ?.getStateFlow("profile_updated", false)
-            ?.collect { changed ->
-                if (changed) {
-                    vm.load()
-                    savedStateHandle["profile_updated"] = false
-                }
-            }
-    }
+    LaunchedEffect(Unit) { vm.load() }
+
+    OnResume { vm.load() }
 
     Scaffold(
         topBar = {

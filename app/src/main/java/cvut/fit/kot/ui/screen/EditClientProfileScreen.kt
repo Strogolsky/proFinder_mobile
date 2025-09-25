@@ -37,13 +37,7 @@ fun EditProfileScreen(
                 TextButton(
                     enabled = st.form != null && !st.saving,
                     onClick = {
-                        vm.save {
-                            rootNav.previousBackStackEntry
-                                ?.savedStateHandle
-                                ?.set("profile_updated", true)
-
-                            rootNav.popBackStack()
-                        }
+                        vm.save { rootNav.popBackStack() }
                     }
                 ) { Text("Save") }
             }

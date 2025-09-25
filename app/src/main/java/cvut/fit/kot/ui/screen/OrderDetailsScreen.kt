@@ -17,17 +17,20 @@ import cvut.fit.kot.data.model.*
 import cvut.fit.kot.ui.components.*
 import cvut.fit.kot.ui.viewModel.OrderDetailsViewModel
 import androidx.compose.material.icons.filled.MonetizationOn
+import cvut.fit.kot.util.OnResume
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderDetailsScreen(
     orderId: Long,
     rootNav: NavHostController,
-    viewModel: OrderDetailsViewModel = hiltViewModel()
+    vm: OrderDetailsViewModel = hiltViewModel()
 ) {
-    LaunchedEffect(orderId) { viewModel.load(orderId) }
-    val state by viewModel.state.collectAsState()
+    LaunchedEffect(orderId) { vm.load(orderId) }
+    val state by vm.state.collectAsState()
     var menuExpanded by remember { mutableStateOf(false) }
+
+    OnResume { vm.load(orderId) }
 
     Scaffold(
         topBar = {
@@ -51,7 +54,7 @@ fun OrderDetailsScreen(
                                 text = { Text("Cancel") },
                                 onClick = {
                                     menuExpanded = false
-                                    viewModel.cancel(orderId)
+                                    vm.cancel(orderId)
                                 }
                             )
                         }
